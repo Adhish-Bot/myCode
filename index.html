@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Water Catcher</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="game-wrapper">
+      <h1>Water Catcher</h1>
+      <p class="instructions">
+        Catch clean water drops.<br />
+        Avoid dirty water drops.
+      </p>
+      <p class="mission-text">Every drop counts.</p>
+      <p class="mission-subtext">Help bring clean water to communities in need.</p>
+
+      <div class="hud">
+        <div>Score: <span id="score" class="score-value">0</span></div>
+        <div>Timer: <span id="timer">60</span>s</div>
+      </div>
+
+      <div id="gameArea" class="game-area">
+        <div id="bucket" class="bucket">
+          <span id="bucketFace" class="bucket-face">🙂</span>
+        </div>
+        <div id="overlay" class="overlay">
+          <h2 id="overlayTitle">Ready to Play?</h2>
+          <p id="overlayText">Catch as many drops as you can before the timer runs out.</p>
+          <button id="startButton" class="start-button" type="button">Start Game</button>
+        </div>
+      </div>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
