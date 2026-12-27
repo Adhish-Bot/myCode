@@ -1,3 +1,6 @@
+// Water Catcher: move a bucket left/right and catch falling drops.
+// Clean drops add a point; dirty drops subtract one. A 60-second round ends the game.
+
 const gameArea = document.getElementById("gameArea");
 const bucket = document.getElementById("bucket");
 const bucketFace = document.getElementById("bucketFace");
@@ -8,15 +11,19 @@ const overlayTitle = document.getElementById("overlayTitle");
 const overlayText = document.getElementById("overlayText");
 const startButton = document.getElementById("startButton");
 
+// Speeds are in pixels per animation frame (~60fps). spawnInterval is in milliseconds.
 const moveSpeed = 7;
 const dropSpeed = 3;
 const spawnInterval = 900;
 const maxTime = 60;
+
 let bucketX = 0;
+// Held-key state so the bucket keeps moving while an arrow is held down.
 let keys = {
   ArrowLeft: false,
   ArrowRight: false,
 };
+// Active drops: { element, x, y, size, type: "clean" | "dirty" }
 let drops = [];
 let lastTime = 0;
 let spawnTimer = 0;
@@ -26,6 +33,8 @@ let isRunning = false;
 let countdownTimerId = null;
 let animationFrameId = null;
 
+// Brief scale/color pulse. Forcing a reflow (offsetWidth) lets the class
+// be removed and re-added so the CSS transition replays on every score change.
 function updateScore() {
   scoreDisplay.textContent = score;
   scoreDisplay.classList.remove("score-flash");
@@ -38,6 +47,8 @@ function updateTimer() {
   timerDisplay.textContent = timeLeft;
 }
 
+// Flash a reaction, then return to the neutral face. The timeout id is stored
+// on the function so a new catch cancels a pending reset.
 function showBucketExpression(face) {
   bucketFace.textContent = face;
   window.clearTimeout(showBucketExpression.timeoutId);
@@ -46,6 +57,7 @@ function showBucketExpression(face) {
   }, 250);
 }
 
+// delta is frame time divided by 16.67ms, so movement stays consistent if frames drop.
 function moveBucket(delta) {
   if (keys.ArrowLeft) {
     bucketX -= moveSpeed * delta;
@@ -66,6 +78,7 @@ function createDrop() {
   drop.className = `drop drop-${type}`;
 
   const size = 16;
+  // Start just above the playfield so the drop slides in from the top edge.
   const x = Math.random() * Math.max(1, gameArea.clientWidth - size);
   const y = -size;
 
@@ -77,11 +90,13 @@ function createDrop() {
 }
 
 function updateDrops(delta) {
+  // Walk backwards so splicing a caught or missed drop does not skip the next one.
   for (let i = drops.length - 1; i >= 0; i--) {
     const drop = drops[i];
     drop.y += dropSpeed * delta;
     drop.element.style.top = `${drop.y}px`;
 
+    // Bucket sits 18px off the bottom; match that inset when testing overlap.
     const bucketTop = gameArea.clientHeight - bucket.offsetHeight - 18;
     const bucketBottom = gameArea.clientHeight - 18;
     const bucketLeft = bucket.offsetLeft;
@@ -137,6 +152,7 @@ function clearDrops() {
   drops = [];
 }
 
+// One-second ticks chained with setTimeout so the loop stops cleanly when the game ends.
 function startCountdown() {
   clearTimeout(countdownTimerId);
 
@@ -184,6 +200,7 @@ function animate(timestamp) {
 
   moveBucket(delta);
 
+  // spawnTimer is accumulated in real milliseconds, independent of frame rate.
   spawnTimer += delta * 16.67;
   if (spawnTimer >= spawnInterval) {
     createDrop();
@@ -207,6 +224,7 @@ function startGame() {
   bucketFace.textContent = "🙂";
   hideOverlay();
   clearTimeout(countdownTimerId);
+  // Cancel a leftover frame from a previous round before starting a new loop.
   if (animationFrameId) {
     window.cancelAnimationFrame(animationFrameId);
   }
@@ -232,6 +250,7 @@ document.addEventListener("keyup", handleKeyUp);
 window.addEventListener("resize", resetBucketPosition);
 startButton.addEventListener("click", startGame);
 
+// Paint the idle screen before the player starts.
 updateScore();
 updateTimer();
 resetBucketPosition();

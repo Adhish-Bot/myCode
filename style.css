@@ -2,6 +2,7 @@
   box-sizing: border-box;
 }
 
+/* Page background and centering. On small screens the card aligns to the top (see media query). */
 body {
   margin: 0;
   font-family: Arial, sans-serif;
@@ -51,6 +52,7 @@ h1 {
   color: #5f7f8f;
 }
 
+/* Pill-shaped score and timer row. */
 .hud {
   display: flex;
   justify-content: center;
@@ -71,11 +73,13 @@ h1 {
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
+/* Applied briefly by script.js each time the score changes. */
 .score-value.score-flash {
   transform: scale(1.15);
   color: #1f8f4f;
 }
 
+/* Playfield. Drops and the bucket are absolutely positioned inside this box. */
 .game-area {
   position: relative;
   width: 100%;
@@ -88,6 +92,7 @@ h1 {
   background: linear-gradient(to bottom, #f2fbff 0%, #e2f6ff 55%, #f9fdff 100%);
 }
 
+/* Bucket body. The rim is drawn with ::before so it stays one element to move. */
 .bucket {
   position: absolute;
   bottom: 18px;
@@ -119,6 +124,7 @@ h1 {
   line-height: 1;
 }
 
+/* Teardrop shape: a circle with one corner, rotated so the point faces down. */
 .drop {
   position: absolute;
   width: 16px;
@@ -128,12 +134,14 @@ h1 {
   box-shadow: 0 0 6px rgba(44, 127, 184, 0.35);
 }
 
+/* top/left/right below are placeholders. Spawned drops get left and top from script.js. */
 .drop-clean {
   top: 95px;
   left: 35%;
   background: #45b6fe;
 }
 
+/* Dirty drops reuse the teardrop shape with a brown fill. */
 .drop-dirty {
   top: 155px;
   right: 35%;
@@ -141,6 +149,7 @@ h1 {
   box-shadow: 0 0 6px rgba(141, 110, 99, 0.35);
 }
 
+/* Start and game-over panel, covering the whole playfield until .hidden is added. */
 .overlay {
   position: absolute;
   inset: 0;

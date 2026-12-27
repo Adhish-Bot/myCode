@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <!-- Card that holds the title, instructions, scoreboard, and playfield. -->
     <main class="game-wrapper">
       <h1>Water Catcher</h1>
       <p class="instructions">
@@ -16,13 +17,16 @@
       <p class="mission-text">Every drop counts.</p>
       <p class="mission-subtext">Help bring clean water to communities in need.</p>
 
+      <!-- Live score and remaining seconds. script.js writes into #score and #timer. -->
       <div class="hud">
         <div>Score: <span id="score" class="score-value">0</span></div>
         <div>Timer: <span id="timer">60</span>s</div>
       </div>
 
+      <!-- Falling drops are appended here. The bucket and start/end overlay stay fixed inside it. -->
       <div id="gameArea" class="game-area">
         <div id="bucket" class="bucket">
+          <!-- Face swaps between 🙂 😄 😦 😴 as the player catches or misses drops. -->
           <span id="bucketFace" class="bucket-face">🙂</span>
         </div>
         <div id="overlay" class="overlay">
